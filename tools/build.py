@@ -5,10 +5,10 @@ import json, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get('SITE_URL', 'https://vatiopyme.vercel.app')
 API = os.environ.get('VP_API', 'https://vatiopyme-canales.vercel.app/api/web')
-TEL, TEL_TXT = '+34627972670', '627 97 26 70'
+TEL, TEL_TXT = '+34663322127', '663 32 21 27'
 EMAIL = 'vatiopyme@haglobalpartners.com'
 EMPRESA, CIF = 'VATIO PYME SL', 'B05986864'
-WA = 'https://wa.me/34627972670?text=' + 'Hola%2C%20quiero%20un%20estudio%20de%20mi%20factura%20de%20luz'
+WA = 'https://wa.me/34663322127?text=' + 'Hola%2C%20quiero%20un%20estudio%20de%20mi%20factura%20de%20luz'
 
 def ic(name, s=24):
     p = {
