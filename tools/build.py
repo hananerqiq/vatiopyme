@@ -39,7 +39,7 @@ def ic(name, s=24):
 
 WA_ICON = '<svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>'
 
-NAV = [('/comparador-luz-empresas/', 'Luz'), ('/gas-empresas/', 'Gas'), ('/eficiencia-energetica/', 'Eficiencia energética'), ('/#como-funciona', 'Cómo funciona'), ('/#preguntas', 'Preguntas'), ('/contacto/', 'Contacto')]
+NAV = [('/comparador-luz-empresas/', 'Luz'), ('/gas-empresas/', 'Gas'), ('/eficiencia-energetica/', 'Eficiencia energética'), ('/quienes-somos/', 'Quiénes somos'), ('/#preguntas', 'Preguntas'), ('/contacto/', 'Contacto')]
 
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Vatio Pyme", "legalName": EMPRESA, "taxID": CIF,
        "url": SITE + '/', "logo": SITE + '/assets/logo.svg', "image": SITE + '/assets/og.png', "email": EMAIL, "telephone": TEL,
@@ -86,7 +86,7 @@ def page(path, title, desc, body, extra_ld=None, comparador=False, noindex=False
 <div class="cols">
 <div><img class="logo" src="/assets/logo.svg" alt="Vatio Pyme" width="192" height="42"><p>Especialistas en conseguir el mejor precio de luz y gas para empresas, autónomos y hogares. Comparamos, negociamos y gestionamos tu contrato para que pagues lo justo.</p></div>
 <div><h4>Servicios</h4><ul><li><a href="/comparador-luz-empresas/">Luz para empresas</a></li><li><a href="/gas-empresas/">Gas para empresas</a></li><li><a href="/eficiencia-energetica/">Optimización de potencia</a></li><li><a href="/eficiencia-energetica/#reactiva">Energía reactiva</a></li><li><a href="/eficiencia-energetica/#autoconsumo">Autoconsumo solar</a></li></ul></div>
-<div><h4>Vatio Pyme</h4><ul><li><a href="/#como-funciona">Cómo funciona</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h4>Vatio Pyme</h4><ul><li><a href="/quienes-somos/">Quiénes somos</a></li><li><a href="/#como-funciona">Cómo funciona</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Zaragoza · Atendemos en toda España</li></ul></div>
 </div>
 <div class="legal"><span>© <span id="y">{datetime.date.today().year}</span> {EMPRESA} · CIF {CIF}</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></span></div>
@@ -173,6 +173,11 @@ home = f'''
 <div class="card reveal"><div class="ic">{ic('gauge')}</div><h3>Más allá del precio</h3><p>Revisamos tu potencia contratada, los excesos y la energía reactiva: ahí suele haber un ahorro escondido.</p></div>
 <div class="card reveal"><div class="ic">{ic('user')}</div><h3>Siempre la misma persona</h3><p>Tu asesor te acompaña antes, durante y después del cambio. Le llamas y te atiende quien conoce tu caso.</p></div>
 </div></div></section>
+<section class="s dark"><div class="wrap grid2">
+<div class="reveal"><span class="eyebrow" style="color:#7fe0c9">Quiénes somos</span><h2>Una empresa de luz y gas en busca continua de la mejor gestión de tu energía.</h2></div>
+<div class="reveal"><p class="lead" style="color:#c3d2df">Vatio Pyme nace en Zaragoza con una idea sencilla: que ninguna empresa pague por su energía más de lo que debe. Revisamos el mercado de electricidad y gas cada día, negociamos con las comercializadoras y acompañamos a cada cliente para que su contrato siga siendo el mejor mes a mes, no solo el día que firma.</p>
+<a class="btn btn-ghost" href="/quienes-somos/">Conócenos</a></div>
+</div></section>
 <section class="s alt"><div class="wrap">
 <div class="s-head reveal"><span class="eyebrow">Para quién</span><h2>Especialistas en la energía de las pymes.</h2><p class="lead">Cada negocio consume distinto. Por eso no hay una tarifa mejor para todos, sino una mejor para ti.</p></div>
 <div class="sectors reveal">
@@ -289,6 +294,31 @@ gs = f"""
 pages.append(page('/gas-empresas/', 'Tarifas de gas para empresas y autónomos al mejor precio | Vatio Pyme', 'Especialistas en conseguir el mejor precio de gas natural para empresas: tarifas RL.1 a RL.6, precio fijo o indexado. Estudio gratis de tu factura de gas y cambio sin cortes.', gs,
   [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in gas_faq]}], comparador=True))
 
+
+# ---------------- QUIÉNES SOMOS
+qs = f"""
+<section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#7fe0c9">Quiénes somos</span>
+<h1>Especialistas en luz y gas, en busca continua de la mejor gestión de tu energía</h1>
+<p class="lead">Somos Vatio Pyme, una empresa de Zaragoza dedicada a conseguir el mejor precio de electricidad y gas para empresas, autónomos y hogares, y a que lo sigan teniendo con el tiempo.</p></div></section>
+<section class="s"><div class="wrap grid2">
+<div class="prose reveal"><span class="eyebrow">Nuestra historia</span><h2>Nacimos para que las pymes paguen lo justo</h2>
+<p>La factura de luz y gas es uno de los costes que más pesa en un negocio y, a la vez, uno de los que menos tiempo se le dedica. Tarifas que cambian, condiciones difíciles de comparar, servicios añadidos que nadie pidió… Vatio Pyme nace para ocuparse de todo eso por ti.</p>
+<p>No somos una comercializadora: somos tu <b>gestor energético</b>. Trabajamos con varias compañías, conocemos sus precios y condiciones, y elegimos para cada cliente la oferta que mejor encaja con su consumo.</p></div>
+<div class="prose reveal"><span class="eyebrow">Nuestra forma de trabajar</span><h2>Gestión continua, no una venta puntual</h2>
+<p>El mercado energético se mueve cada mes. Por eso no desaparecemos después de firmar: seguimos revisando tus facturas, vigilamos el final de tus condiciones y te avisamos cuando hay una opción mejor o cuando conviene ajustar la potencia.</p>
+<ul class="ticks"><li><b>Revisión periódica</b> de tus contratos de luz y gas.</li><li><b>Aviso antes de que acaben</b> tus precios o tu permanencia.</li><li><b>Un único interlocutor</b> para todos tus suministros.</li></ul></div>
+</div></section>
+<section class="s alt"><div class="wrap">
+<div class="s-head c reveal"><span class="eyebrow">Nuestros valores</span><h2>Energía · Eficiencia</h2><p class="lead">Nuestro lema resume lo que hacemos: conseguirte la mejor energía y ayudarte a usarla mejor.</p></div>
+<div class="grid3">
+<div class="card reveal"><div class="ic">{ic('shield')}</div><h3>Transparencia</h3><p>Te explicamos cada oferta con sus condiciones reales, incluida la permanencia. Si ya tienes un buen precio, te lo decimos.</p></div>
+<div class="card reveal"><div class="ic">{ic('chart')}</div><h3>Búsqueda continua</h3><p>Seguimos el mercado de luz y gas día a día para que tu contrato siga siendo competitivo.</p></div>
+<div class="card reveal"><div class="ic">{ic('user')}</div><h3>Cercanía</h3><p>Un asesor de Zaragoza que conoce tu caso y te atiende por teléfono, WhatsApp o en persona.</p></div>
+</div></div></section>
+{CTA}
+"""
+pages.append(page('/quienes-somos/', 'Quiénes somos | Vatio Pyme, especialistas en luz y gas en Zaragoza', 'Vatio Pyme es una empresa de Zaragoza especialista en conseguir el mejor precio de luz y gas para empresas y autónomos, con una gestión continua de tu energía.', qs))
+
 # ---------------- CONTACTO
 ct = f'''
 <section class="hero"><div class="wrap">
@@ -324,7 +354,7 @@ pages.append(legal('/cookies/', 'Política de cookies', 'Política de cookies', 
 # ---------------- 404, sitemap, robots
 page('/404.html', 'Página no encontrada | Vatio Pyme', 'La página que buscas no existe.', f'<section class="page-hero"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Pero tu ahorro sí. Vuelve al inicio o calcula cuánto puedes ahorrar en tu factura.</p><p><a class="btn btn-pri" href="/comparador-luz-empresas/#comparador">Calcular mi ahorro</a> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div></section>', noindex=True)
 hoy = datetime.date.today().isoformat()
-prio = {'/': '1.0', '/comparador-luz-empresas/': '0.9', '/gas-empresas/': '0.9', '/eficiencia-energetica/': '0.7', '/contacto/': '0.6'}
+prio = {'/': '1.0', '/comparador-luz-empresas/': '0.9', '/gas-empresas/': '0.9', '/quienes-somos/': '0.6', '/eficiencia-energetica/': '0.7', '/contacto/': '0.6'}
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{hoy}</lastmod><priority>{prio.get(p, "0.3")}</priority></url>\n' for p in pages) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
