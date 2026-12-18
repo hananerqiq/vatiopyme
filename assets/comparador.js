@@ -27,15 +27,17 @@ async function prepara(f) {
 }
 
 function mount(root) {
-  let imgs = [], datos = null, res = null;
+  let imgs = [], datos = null, res = null, tipo = root.dataset.origen === 'gas' ? 'gas' : 'luz';
   const origen = root.dataset.origen || 'web';
   const set = html => { root.innerHTML = html; };
   const track = (ev, p) => { try { window.dataLayer?.push({ event: ev, ...p }); window.gtag?.('event', ev, p); } catch (e) {} };
 
   function inicio(err) {
-    set(`<div class="cmp-h"><h3>¿Cuánto puedes ahorrar?</h3><small>Gratis · 1 minuto</small></div>
+    const gas = tipo === 'gas';
+    set(`<div class="cmp-h"><h3>¿Cuánto puedes ahorrar?</h3><small>Gratis · ${gas ? 'en el día' : '1 minuto'}</small></div>
+      <div class="seg" role="tablist"><button role="tab" data-t="luz" aria-selected="${!gas}">Luz</button><button role="tab" data-t="gas" aria-selected="${gas}">Gas</button></div>
       <label class="drop" tabindex="0"><input type="file" accept="application/pdf,image/*" multiple hidden>
-        <span class="ic">${ICON_UP}</span><b>Sube tu última factura de luz</b><span>PDF o foto con el móvil. Si tiene varias páginas, súbelas todas.</span></label>
+        <span class="ic">${ICON_UP}</span><b>Sube tu última factura de ${gas ? 'gas' : 'luz'}</b><span>${gas ? 'PDF o foto. Un especialista la estudia y te llama con tu ahorro.' : 'PDF o foto con el móvil. Si tiene varias páginas, súbelas todas.'}</span></label>
       ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
       <div class="alt"><span>¿No la tienes a mano?</span><button class="linkbtn" data-llamar>Prefiero que me llaméis</button></div>
       <p class="priv">${LOCK}<span>Tu factura solo se usa para calcular tu ahorro. No compartimos tus datos con nadie.</span></p>`);
@@ -46,10 +48,13 @@ function mount(root) {
     ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
     drop.addEventListener('drop', e => subir([...e.dataTransfer.files]));
     root.querySelector('[data-llamar]').addEventListener('click', () => contacto(null));
+    root.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tipo = b.dataset.t; inicio(); }));
   }
 
   async function subir(files) {
     if (!files.length) return;
+    if (tipo === 'gas') { try { imgs = []; for (const f of files.slice(0, 4)) imgs.push(await prepara(f)); track('factura_gas_subida', { origen });
+      return contacto(null, 'Hemos recibido tu factura de gas. Déjanos tu teléfono y un especialista te llama hoy mismo con la mejor oferta para tu consumo.'); } catch (e) { return inicio(e.message); } }
     const pasos = ['Subiendo tu factura', 'Leyendo potencias y consumos', 'Comparando con las tarifas de hoy', 'Preparando tu ahorro'];
     set(`<div class="cmp-h"><h3>Estamos estudiando tu factura</h3><small>Unos segundos</small></div><ul class="steps-load">${pasos.map(p => `<li><i></i>${p}</li>`).join('')}</ul>
       <p class="note">Lo hace nuestro sistema con los precios actualizados de las comercializadoras con las que trabajamos.</p>`);
@@ -146,7 +151,7 @@ function mount(root) {
       if (!f.nombre.value.trim() || f.tel.value.replace(/\D/g, '').length < 9) { m.innerHTML = '<div class="msg err">Escribe tu nombre y un teléfono de 9 cifras.</div>'; return; }
       if (!f.acepto.checked) { m.innerHTML = '<div class="msg err">Marca la casilla de privacidad para que podamos llamarte.</div>'; return; }
       b.disabled = true; b.textContent = 'Enviando…';
-      try { await post({ accion: 'solicitar', datos: datos || {}, imagenes: imgs, contacto: { nombre: f.nombre.value, tel: f.tel.value, empresa: f.empresa.value, email: f.email.value, horario: f.horario.value, acepto: true, web: f.web.value, mensaje: 'Origen: ' + origen } });
+      try { await post({ accion: 'solicitar', datos: datos || {}, imagenes: imgs, contacto: { tipo, nombre: f.nombre.value, tel: f.tel.value, empresa: f.empresa.value, email: f.email.value, horario: f.horario.value, acepto: true, web: f.web.value, mensaje: 'Origen: ' + origen } });
         track('generate_lead', { origen, con_factura: !!imgs.length });
         set(`<div class="done"><div class="ic">${ICON_OK}</div><h3>¡Recibido, ${esc(f.nombre.value.split(' ')[0])}!</h3>
           <p>Un asesor de Vatio Pyme te llamará ${f.horario.value === 'Cuanto antes' ? 'en breve' : f.horario.value.toLowerCase()} al ${esc(f.tel.value)}.${r ? ' Ten a mano tu DNI o CIF y el IBAN para dejarlo todo listo en una sola llamada.' : ''}</p></div>`); }

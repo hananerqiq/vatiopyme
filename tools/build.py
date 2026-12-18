@@ -39,13 +39,13 @@ def ic(name, s=24):
 
 WA_ICON = '<svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>'
 
-NAV = [('/comparador-luz-empresas/', 'Comparador'), ('/eficiencia-energetica/', 'Eficiencia energética'), ('/#como-funciona', 'Cómo funciona'), ('/#preguntas', 'Preguntas'), ('/contacto/', 'Contacto')]
+NAV = [('/comparador-luz-empresas/', 'Luz'), ('/gas-empresas/', 'Gas'), ('/eficiencia-energetica/', 'Eficiencia energética'), ('/#como-funciona', 'Cómo funciona'), ('/#preguntas', 'Preguntas'), ('/contacto/', 'Contacto')]
 
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Vatio Pyme", "legalName": EMPRESA, "taxID": CIF,
        "url": SITE + '/', "logo": SITE + '/assets/logo.svg', "image": SITE + '/assets/og.png', "email": EMAIL, "telephone": TEL,
        "slogan": "Energía · Eficiencia", "areaServed": "ES",
        "address": {"@type": "PostalAddress", "addressLocality": "Zaragoza", "addressRegion": "Aragón", "addressCountry": "ES"},
-       "description": "Asesoría energética para pymes, autónomos y hogares: comparamos tu factura de luz con las tarifas de las principales comercializadoras y gestionamos el cambio sin coste."}
+       "description": "Especialistas en conseguir el mejor precio de luz y gas para empresas, autónomos y hogares. Comparamos las principales comercializadoras y gestionamos el cambio sin coste."}
 
 def page(path, title, desc, body, extra_ld=None, comparador=False, noindex=False):
     url = SITE + path
@@ -84,8 +84,8 @@ def page(path, title, desc, body, extra_ld=None, comparador=False, noindex=False
 </main>
 <footer><div class="wrap">
 <div class="cols">
-<div><img class="logo" src="/assets/logo.svg" alt="Vatio Pyme" width="192" height="42"><p>Asesoría energética para pymes, autónomos y hogares. Comparamos, negociamos y gestionamos tu contrato de luz para que pagues lo justo.</p></div>
-<div><h4>Servicios</h4><ul><li><a href="/comparador-luz-empresas/">Comparador de luz</a></li><li><a href="/eficiencia-energetica/">Optimización de potencia</a></li><li><a href="/eficiencia-energetica/#reactiva">Energía reactiva</a></li><li><a href="/eficiencia-energetica/#autoconsumo">Autoconsumo solar</a></li></ul></div>
+<div><img class="logo" src="/assets/logo.svg" alt="Vatio Pyme" width="192" height="42"><p>Especialistas en conseguir el mejor precio de luz y gas para empresas, autónomos y hogares. Comparamos, negociamos y gestionamos tu contrato para que pagues lo justo.</p></div>
+<div><h4>Servicios</h4><ul><li><a href="/comparador-luz-empresas/">Luz para empresas</a></li><li><a href="/gas-empresas/">Gas para empresas</a></li><li><a href="/eficiencia-energetica/">Optimización de potencia</a></li><li><a href="/eficiencia-energetica/#reactiva">Energía reactiva</a></li><li><a href="/eficiencia-energetica/#autoconsumo">Autoconsumo solar</a></li></ul></div>
 <div><h4>Vatio Pyme</h4><ul><li><a href="/#como-funciona">Cómo funciona</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 <div><h4>Contacto</h4><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Zaragoza · Atendemos en toda España</li></ul></div>
 </div>
@@ -112,12 +112,13 @@ TRUST = f'''<div class="trust"><div class="wrap">
 </div></div>'''
 
 FAQ = [
- ('¿De verdad es gratis?', 'Sí. El estudio y la gestión del cambio no te cuestan nada. A Vatio Pyme nos paga la comercializadora cuando contratas a través de nosotros, igual que a cualquier distribuidor oficial. Tú pagas solo tu factura de luz, que será más baja.'),
+ ('¿De verdad es gratis?', 'Sí. El estudio y la gestión del cambio no te cuestan nada. A Vatio Pyme nos paga la comercializadora cuando contratas a través de nosotros, igual que a cualquier distribuidor oficial. Tú pagas solo tus facturas de luz y gas, que serán más bajas.'),
  ('¿Me voy a quedar sin luz con el cambio?', 'No. El cambio de comercializadora es un trámite administrativo: la red, el contador y la instalación son los mismos. El suministro está garantizado por ley y no hay cortes ni visitas técnicas.'),
  ('¿Qué necesito para el cambio?', 'Solo tu última factura, el DNI o CIF del titular y el IBAN donde quieres domiciliar los recibos. Nosotros preparamos el contrato, te lo enviamos para firmar desde el móvil y avisamos a tu comercializadora actual.'),
  ('¿Cuánto se tarda?', 'El estudio, un minuto con nuestro comparador. El cambio suele estar activo en 2 a 4 semanas, según la distribuidora de tu zona. Mientras tanto sigues con tu compañía actual con total normalidad.'),
  ('¿Y si ya tengo la mejor tarifa?', 'Te lo diremos con total transparencia. A veces el ahorro no está en el precio sino en la potencia contratada, en la energía reactiva o en el autoconsumo: lo revisamos contigo sin compromiso.'),
- ('¿Qué tarifas comparáis?', 'Tarifas de precio fijo para hogares y negocios (2.0TD) y para empresas con más potencia (3.0TD y 6.1TD) de las principales comercializadoras del mercado libre, con sus precios actualizados.'),
+ ('¿Qué tarifas comparáis?', 'En electricidad, tarifas para hogares y negocios (2.0TD) y para empresas con más potencia (3.0TD y 6.1TD). En gas natural, todas las tarifas de acceso (RL.1 a RL.6). Siempre de las principales comercializadoras del mercado libre y con sus precios actualizados.'),
+ ('¿También me ayudáis con el gas?', 'Sí. Somos especialistas en luz y gas. Sube tu factura de gas en el comparador o déjanos tu teléfono: un asesor la estudia y te llama con la mejor oferta para tu consumo, normalmente en el mismo día.'),
  ('¿Tengo permanencia?', 'Depende de la oferta. Antes de firmar te indicamos siempre si tiene permanencia y sus condiciones, para que decidas con toda la información.'),
 ]
 FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
@@ -125,7 +126,7 @@ def faq_html(items=FAQ):
     return '<div class="faq">' + ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(items)) + '</div>'
 
 CTA = f'''<section class="s"><div class="wrap"><div class="cta reveal">
-<div><h2>Tu próxima factura puede ser más baja.</h2><p>Sube tu factura y en un minuto sabrás cuánto ahorras. Si te convence, nosotros hacemos el resto.</p></div>
+<div><h2>Tu próxima factura de luz y gas puede ser más baja.</h2><p>Sube tu factura y en un minuto sabrás cuánto ahorras. Si te convence, nosotros hacemos el resto.</p></div>
 <div class="acts"><a class="btn btn-pri" href="/comparador-luz-empresas/#comparador">Calcular mi ahorro</a><a class="btn btn-ghost" href="tel:{TEL}">Llamar al {TEL_TXT}</a></div>
 </div></div></section>'''
 
@@ -134,10 +135,10 @@ pages = []
 home = f'''
 <section class="hero"><div class="wrap">
 <div>
-<span class="eyebrow">Asesoría energética · Zaragoza</span>
-<h1>Paga la luz que consumes. <em>No un euro más.</em></h1>
-<p class="lead">Sube tu factura y en un minuto te enseñamos cuánto ahorras con las mejores tarifas del mercado. Si te convence, gestionamos el cambio por ti: sin papeleo, sin cortes y sin coste.</p>
-<ul class="checks"><li>Estudio gratis y sin compromiso</li><li>Comparamos las principales comercializadoras</li><li>Para empresas, autónomos y hogares</li><li>Un asesor personal de principio a fin</li></ul>
+<span class="eyebrow">Especialistas en luz y gas · Zaragoza</span>
+<h1>El mejor precio de luz y gas para tu empresa. <em>Sin pagar de más.</em></h1>
+<p class="lead">Somos especialistas en conseguir a empresas y autónomos el mejor precio de electricidad y gas. Sube tu factura, te enseñamos al momento cuánto ahorras y, si te convence, gestionamos el cambio por ti: sin papeleo, sin cortes y sin coste.</p>
+<ul class="checks"><li>Electricidad y gas natural</li><li>Comparamos las principales comercializadoras</li><li>Estudio gratis y sin compromiso</li><li>Un asesor personal de principio a fin</li></ul>
 </div>
 {CMP.format(o='inicio')}
 </div></section>
@@ -163,9 +164,9 @@ home = f'''
 <p class="note">Ejemplo orientativo. Tu ahorro depende de tu consumo, tu potencia y tu tarifa actual.</p>
 </div></div></section>
 <section class="s"><div class="wrap">
-<div class="s-head c reveal"><span class="eyebrow">Por qué Vatio Pyme</span><h2>Un asesor energético de verdad, de tu lado.</h2><p class="lead">No somos una comercializadora: trabajamos con varias y te buscamos la que mejor encaja con tu consumo.</p></div>
+<div class="s-head c reveal"><span class="eyebrow">Por qué Vatio Pyme</span><h2>Especialistas en el precio de tu energía.</h2><p class="lead">No somos una comercializadora: trabajamos con varias, conocemos sus precios y condiciones, y te conseguimos la mejor oferta de luz y gas para tu consumo.</p></div>
 <div class="grid3">
-<div class="card reveal"><div class="ic">{ic('chart')}</div><h3>Comparamos el mercado</h3><p>Analizamos tu factura con tarifas de las principales comercializadoras, con sus precios vigentes, no con promociones genéricas.</p></div>
+<div class="card reveal"><div class="ic">{ic('chart')}</div><h3>Luz y gas, en un solo asesor</h3><p>Analizamos tus facturas de electricidad y de gas con las tarifas vigentes de las principales comercializadoras, no con promociones genéricas.</p></div>
 <div class="card reveal"><div class="ic">{ic('euro')}</div><h3>Sin coste para ti</h3><p>Nuestro trabajo lo paga la comercializadora. Tú no pagas ni el estudio ni la gestión.</p></div>
 <div class="card reveal"><div class="ic">{ic('shield')}</div><h3>Transparencia</h3><p>Te contamos las condiciones de cada oferta, incluida la permanencia, antes de firmar nada.</p></div>
 <div class="card reveal"><div class="ic">{ic('doc')}</div><h3>Gestión integral</h3><p>Contrato, firma digital, baja con tu compañía actual y seguimiento hasta que el cambio esté activo.</p></div>
@@ -173,7 +174,7 @@ home = f'''
 <div class="card reveal"><div class="ic">{ic('user')}</div><h3>Siempre la misma persona</h3><p>Tu asesor te acompaña antes, durante y después del cambio. Le llamas y te atiende quien conoce tu caso.</p></div>
 </div></div></section>
 <section class="s alt"><div class="wrap">
-<div class="s-head reveal"><span class="eyebrow">Para quién</span><h2>Especialistas en la factura de las pymes.</h2><p class="lead">Cada negocio consume distinto. Por eso no hay una tarifa mejor para todos, sino una mejor para ti.</p></div>
+<div class="s-head reveal"><span class="eyebrow">Para quién</span><h2>Especialistas en la energía de las pymes.</h2><p class="lead">Cada negocio consume distinto. Por eso no hay una tarifa mejor para todos, sino una mejor para ti.</p></div>
 <div class="sectors reveal">
 <div>{ic('store')}<span>Comercios y tiendas<small>Horario comercial, 2.0TD y 3.0TD</small></span></div>
 <div>{ic('cup')}<span>Hostelería<small>Bares, restaurantes y hoteles</small></span></div>
@@ -195,7 +196,7 @@ home = f'''
 </div></section>
 {CTA}
 '''
-pages.append(page('/', 'Vatio Pyme · Ahorra en la factura de luz de tu empresa', 'Sube tu factura de luz y descubre en un minuto cuánto ahorras. Comparamos las principales comercializadoras y gestionamos el cambio gratis. Pymes, autónomos y hogares.', home, [FAQ_LD], comparador=True))
+pages.append(page('/', 'Vatio Pyme · El mejor precio de luz y gas para tu empresa', 'Especialistas en conseguir el mejor precio de luz y gas para empresas y autónomos. Sube tu factura, descubre tu ahorro en un minuto y gestionamos el cambio gratis.', home, [FAQ_LD], comparador=True))
 
 # ---------------- COMPARADOR
 cmp_faq = FAQ[:4]
@@ -254,11 +255,45 @@ ef = f'''
 '''
 pages.append(page('/eficiencia-energetica/', 'Eficiencia energética para empresas: potencia, reactiva y autoconsumo | Vatio Pyme', 'Optimiza la potencia contratada, elimina recargos por energía reactiva y estudia el autoconsumo solar. Asesoría de eficiencia energética para pymes en Zaragoza y toda España.', ef))
 
+
+# ---------------- GAS
+gas_faq = [
+ ('¿Qué tarifa de gas tengo?', 'Depende de tu consumo anual: RL.1 hasta 5.000 kWh/año, RL.2 hasta 15.000, RL.3 hasta 50.000, RL.4 hasta 300.000 y RL.5 y RL.6 para grandes consumos. Aparece en tu factura como «peaje» o «tarifa de acceso».'),
+ ('¿Puedo tener la luz y el gas con compañías distintas?', 'Sí. Buscamos el mejor precio para cada suministro por separado y, si te compensa, también ofertas conjuntas.'),
+ ('¿Hay que cambiar algo en la instalación?', 'No. El gas llega por la misma red y con el mismo contador. Solo cambia la empresa que te factura y el precio que pagas.'),
+]
+gs = f"""
+<section class="hero"><div class="wrap">
+<div><span class="eyebrow">Gas natural para empresas</span>
+<h1>Gas para empresas al mejor precio</h1>
+<p class="lead">Hostelería, industria, talleres, comunidades y negocios con calefacción o agua caliente: el gas es una parte importante de tus costes. Nuestros especialistas comparan tu factura de gas con las tarifas vigentes y te consiguen el mejor precio por kWh y por término fijo.</p>
+<ul class="checks"><li>Tarifas RL.1 a RL.6</li><li>Precio fijo o indexado, según te convenga</li><li>Estudio gratis en el mismo día</li><li>Gestionamos el cambio sin cortes</li></ul></div>
+{CMP.format(o='gas')}
+</div></section>
+{TRUST}
+<section class="s"><div class="wrap grid2">
+<div class="prose reveal"><span class="eyebrow">Cómo trabajamos</span><h2>Dónde está el ahorro en tu factura de gas</h2>
+<p>La factura de gas tiene dos partes que se negocian: el <b>término fijo</b> (lo que pagas cada día aunque no consumas) y el <b>término variable</b> (el precio de cada kWh). Revisamos los dos, junto con el alquiler del contador y los servicios añadidos, para calcular lo que pagarías con cada comercializadora.</p>
+<ul><li>Precio fijo durante 12 meses para que sepas lo que vas a pagar.</li><li>O precio indexado al mercado si tu consumo y tu perfil lo aconsejan.</li><li>Sin servicios de mantenimiento ni seguros que no necesitas.</li></ul></div>
+<div class="prose reveal"><span class="eyebrow">Tarifas de acceso</span><h2>¿Qué tarifa de gas tiene tu negocio?</h2>
+<table class="t"><tr><th>Tarifa</th><th>Consumo anual</th><th>Habitual en</th></tr>
+<tr><td><b>RL.1</b></td><td>Hasta 5.000 kWh</td><td>Hogares y pequeños locales</td></tr>
+<tr><td><b>RL.2</b></td><td>5.000 a 15.000 kWh</td><td>Viviendas con calefacción, comercios</td></tr>
+<tr><td><b>RL.3</b></td><td>15.000 a 50.000 kWh</td><td>Bares, restaurantes, oficinas</td></tr>
+<tr><td><b>RL.4</b></td><td>50.000 a 300.000 kWh</td><td>Hoteles, comunidades, talleres</td></tr>
+<tr><td><b>RL.5 – RL.6</b></td><td>Más de 300.000 kWh</td><td>Industria y grandes consumos</td></tr></table></div>
+</div></section>
+<section class="s alt"><div class="wrap"><div class="s-head c reveal"><span class="eyebrow">Dudas</span><h2>Preguntas sobre el gas</h2></div>{faq_html(gas_faq)}</div></section>
+{CTA}
+"""
+pages.append(page('/gas-empresas/', 'Tarifas de gas para empresas y autónomos al mejor precio | Vatio Pyme', 'Especialistas en conseguir el mejor precio de gas natural para empresas: tarifas RL.1 a RL.6, precio fijo o indexado. Estudio gratis de tu factura de gas y cambio sin cortes.', gs,
+  [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in gas_faq]}], comparador=True))
+
 # ---------------- CONTACTO
 ct = f'''
 <section class="hero"><div class="wrap">
 <div><span class="eyebrow">Contacto</span><h1>Hablemos de tu factura</h1>
-<p class="lead">Déjanos tu teléfono y te llamamos, o sube tu factura y te enseñamos tu ahorro al momento. Atendemos a empresas, autónomos y hogares de toda España desde Zaragoza.</p>
+<p class="lead">Déjanos tu teléfono y te llamamos, o sube tu factura de luz o de gas y te enseñamos tu ahorro. Atendemos a empresas, autónomos y hogares de toda España desde Zaragoza.</p>
 <ul class="checks" style="grid-template-columns:1fr"><li><a style="color:#fff;text-decoration:none" href="tel:{TEL}">{TEL_TXT}</a></li><li><a style="color:#fff;text-decoration:none" href="mailto:{EMAIL}">{EMAIL}</a></li><li><a style="color:#fff;text-decoration:none" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
 {CMP.format(o='contacto')}
 </div></section>
@@ -289,7 +324,7 @@ pages.append(legal('/cookies/', 'Política de cookies', 'Política de cookies', 
 # ---------------- 404, sitemap, robots
 page('/404.html', 'Página no encontrada | Vatio Pyme', 'La página que buscas no existe.', f'<section class="page-hero"><div class="wrap"><h1>Esta página no existe</h1><p class="lead">Pero tu ahorro sí. Vuelve al inicio o calcula cuánto puedes ahorrar en tu factura.</p><p><a class="btn btn-pri" href="/comparador-luz-empresas/#comparador">Calcular mi ahorro</a> <a class="btn btn-ghost" href="/">Ir al inicio</a></p></div></section>', noindex=True)
 hoy = datetime.date.today().isoformat()
-prio = {'/': '1.0', '/comparador-luz-empresas/': '0.9', '/eficiencia-energetica/': '0.7', '/contacto/': '0.6'}
+prio = {'/': '1.0', '/comparador-luz-empresas/': '0.9', '/gas-empresas/': '0.9', '/eficiencia-energetica/': '0.7', '/contacto/': '0.6'}
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{hoy}</lastmod><priority>{prio.get(p, "0.3")}</priority></url>\n' for p in pages) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

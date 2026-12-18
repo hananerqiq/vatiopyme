@@ -122,3 +122,6 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:560px){.hero .checks{display:none}.hero .lead{font-size:1.05rem}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--light);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{font:inherit;font-weight:700;font-size:.92rem;border:0;border-radius:9px;padding:9px;background:transparent;color:var(--txt);cursor:pointer}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,37,69,.12)}
