@@ -40,7 +40,7 @@ function mount(root) {
         <span class="ic">${ICON_UP}</span><b>Sube tu última factura de ${gas ? 'gas' : 'luz'}</b><span>${gas ? 'PDF o foto. Un especialista la estudia y te llama con tu ahorro.' : 'PDF o foto con el móvil. Si tiene varias páginas, súbelas todas.'}</span></label>
       ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
       <div class="alt"><span>¿No la tienes a mano?</span><button class="linkbtn" data-llamar>Prefiero que me llaméis</button></div>
-      <p class="priv">${LOCK}<span>Tu factura solo se usa para calcular tu ahorro. No compartimos tus datos con nadie.</span></p>`);
+      <p class="priv">${LOCK}<span>VATIO PYME SL usa tu factura para calcular tu ahorro. La lee un sistema automático y guardamos el cálculo sin tu nombre ni tu dirección. <a href="/privacidad/" target="_blank">Cómo tratamos tus datos</a></span></p>`);
     const inp = root.querySelector('input[type=file]'), drop = root.querySelector('.drop');
     inp.addEventListener('change', () => subir([...inp.files]));
     drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } });
@@ -51,6 +51,7 @@ function mount(root) {
     root.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tipo = b.dataset.t; inicio(); }));
   }
 
+  let registro = ''; // comparativa anotada en el servidor, para enlazarla con la solicitud
   async function subir(files) {
     if (!files.length) return;
     if (tipo === 'gas') { try { imgs = []; for (const f of files.slice(0, 4)) imgs.push(await prepara(f)); track('factura_gas_subida', { origen });
@@ -67,7 +68,7 @@ function mount(root) {
       track('factura_subida', { origen });
       const j = await post({ accion: 'leer', imagenes: imgs });
       clearInterval(t); k = lis.length; avanza();
-      datos = j.datos; res = j.resultado; setTimeout(resultado, 450);
+      datos = j.datos; res = j.resultado; registro = j.registro || ''; setTimeout(resultado, 450);
     } catch (e) { clearInterval(t); inicio(e.message); }
   }
 
@@ -94,7 +95,7 @@ function mount(root) {
       <p class="note">Estimación con los precios vigentes hoy y el consumo de esta factura. Te confirmamos la oferta definitiva antes de firmar nada.</p>`);
     root.querySelector('[data-quiero]').addEventListener('click', () => { track('quiero_ahorro', { origen }); contacto(res); });
     root.querySelector('[data-rev]').addEventListener('click', () => revisar());
-    root.querySelector('[data-otra]').addEventListener('click', () => { imgs = []; datos = null; res = null; inicio(); });
+    root.querySelector('[data-otra]').addEventListener('click', () => { imgs = []; datos = null; res = null; registro = ''; inicio(); });
     root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -124,7 +125,7 @@ function mount(root) {
       return { ...(datos || {}), tarifa: t, dias: num(f.dias.value), total_factura: num(f.total.value), alquiler: num(f.alq.value), servicios_adicionales: num(f.serv.value),
         potencia_kw: Array.from({ length: np }, (_, i) => num(f['kw' + i]?.value)), consumo_kwh: Array.from({ length: ne }, (_, i) => num(f['kwh' + i]?.value)) }; }
     f.addEventListener('submit', async e => { e.preventDefault(); const b = f.querySelector('.btn'); b.disabled = true; b.textContent = 'Calculando…';
-      try { const j = await post({ accion: 'calcular', datos: leer() }); datos = j.datos; res = j.resultado;
+      try { const j = await post({ accion: 'calcular', datos: leer(), registro }); datos = j.datos; res = j.resultado; registro = j.registro || registro;
         if (!res.ok && res.motivo === 'faltan') { f.querySelector('[data-m]').innerHTML = '<div class="msg err">Faltan datos: los días, el total con IVA, la potencia y el consumo de cada periodo.</div>'; b.disabled = false; b.textContent = 'Calcular mi ahorro'; return; }
         resultado(); }
       catch (err) { f.querySelector('[data-m]').innerHTML = `<div class="msg err">${esc(err.message)}</div>`; b.disabled = false; b.textContent = 'Calcular mi ahorro'; } });
@@ -151,7 +152,7 @@ function mount(root) {
       if (!f.nombre.value.trim() || f.tel.value.replace(/\D/g, '').length < 9) { m.innerHTML = '<div class="msg err">Escribe tu nombre y un teléfono de 9 cifras.</div>'; return; }
       if (!f.acepto.checked) { m.innerHTML = '<div class="msg err">Marca la casilla de privacidad para que podamos llamarte.</div>'; return; }
       b.disabled = true; b.textContent = 'Enviando…';
-      try { await post({ accion: 'solicitar', datos: datos || {}, imagenes: imgs, contacto: { tipo, nombre: f.nombre.value, tel: f.tel.value, empresa: f.empresa.value, email: f.email.value, horario: f.horario.value, acepto: true, web: f.web.value, mensaje: 'Origen: ' + origen } });
+      try { await post({ accion: 'solicitar', datos: datos || {}, registro, imagenes: imgs, contacto: { tipo, nombre: f.nombre.value, tel: f.tel.value, empresa: f.empresa.value, email: f.email.value, horario: f.horario.value, acepto: true, web: f.web.value, mensaje: 'Origen: ' + origen } });
         track('generate_lead', { origen, con_factura: !!imgs.length });
         set(`<div class="done"><div class="ic">${ICON_OK}</div><h3>¡Recibido, ${esc(f.nombre.value.split(' ')[0])}!</h3>
           <p>Un asesor de Vatio Pyme te llamará ${f.horario.value === 'Cuanto antes' ? 'en breve' : f.horario.value.toLowerCase()} al ${esc(f.tel.value)}.${r ? ' Ten a mano tu DNI o CIF y el IBAN para dejarlo todo listo en una sola llamada.' : ''}</p></div>`); }
