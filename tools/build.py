@@ -44,7 +44,7 @@ NAV = [('/comparador-luz-empresas/', 'Luz'), ('/gas-empresas/', 'Gas'), ('/efici
 ORG = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Vatio Pyme", "legalName": EMPRESA, "taxID": CIF,
        "url": SITE + '/', "logo": SITE + '/assets/logo.svg', "image": SITE + '/assets/og.png', "email": EMAIL, "telephone": TEL,
        "slogan": "Energía · Eficiencia", "areaServed": "ES",
-       "address": {"@type": "PostalAddress", "addressLocality": "Zaragoza", "addressRegion": "Aragón", "addressCountry": "ES"},
+       "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressRegion": "Comunidad de Madrid", "addressCountry": "ES"},
        "description": "Especialistas en conseguir el mejor precio de luz y gas para empresas, autónomos y hogares. Comparamos las principales comercializadoras y gestionamos el cambio sin coste."}
 
 def page(path, title, desc, body, extra_ld=None, comparador=False, noindex=False):
@@ -87,7 +87,7 @@ def page(path, title, desc, body, extra_ld=None, comparador=False, noindex=False
 <div><img class="logo" src="/assets/logo.svg" alt="Vatio Pyme" width="192" height="42"><p>Especialistas en conseguir el mejor precio de luz y gas para empresas, autónomos y hogares. Comparamos, negociamos y gestionamos tu contrato para que pagues lo justo.</p></div>
 <div><h4>Servicios</h4><ul><li><a href="/comparador-luz-empresas/">Luz para empresas</a></li><li><a href="/gas-empresas/">Gas para empresas</a></li><li><a href="/eficiencia-energetica/">Optimización de potencia</a></li><li><a href="/eficiencia-energetica/#reactiva">Energía reactiva</a></li><li><a href="/eficiencia-energetica/#autoconsumo">Autoconsumo solar</a></li></ul></div>
 <div><h4>Vatio Pyme</h4><ul><li><a href="/quienes-somos/">Quiénes somos</a></li><li><a href="/#como-funciona">Cómo funciona</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li><li><a href="/contacto/">Contacto</a></li></ul></div>
-<div><h4>Contacto</h4><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Zaragoza · Atendemos en toda España</li></ul></div>
+<div><h4>Contacto</h4><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Madrid · Atendemos en toda España</li></ul></div>
 </div>
 <div class="legal"><span>© <span id="y">{datetime.date.today().year}</span> {EMPRESA} · CIF {CIF}</span><span><a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></span></div>
 </div></footer>
@@ -135,7 +135,7 @@ pages = []
 home = f'''
 <section class="hero"><div class="wrap">
 <div>
-<span class="eyebrow">Especialistas en luz y gas · Zaragoza</span>
+<span class="eyebrow">Especialistas en luz y gas · Madrid</span>
 <h1>El mejor precio de luz y gas para tu empresa. <em>Sin pagar de más.</em></h1>
 <p class="lead">Somos especialistas en conseguir a empresas y autónomos el mejor precio de electricidad y gas. Sube tu factura, te enseñamos al momento cuánto ahorras y, si te convence, gestionamos el cambio por ti: sin papeleo, sin cortes y sin coste.</p>
 <ul class="checks"><li>Electricidad y gas natural</li><li>Comparamos las principales comercializadoras</li><li>Estudio gratis y sin compromiso</li><li>Un asesor personal de principio a fin</li></ul>
@@ -175,7 +175,7 @@ home = f'''
 </div></div></section>
 <section class="s dark"><div class="wrap grid2">
 <div class="reveal"><span class="eyebrow" style="color:#7fe0c9">Quiénes somos</span><h2>Una empresa de luz y gas en busca continua de la mejor gestión de tu energía.</h2></div>
-<div class="reveal"><p class="lead" style="color:#c3d2df">Vatio Pyme nace en Zaragoza con una idea sencilla: que ninguna empresa pague por su energía más de lo que debe. Revisamos el mercado de electricidad y gas cada día, negociamos con las comercializadoras y acompañamos a cada cliente para que su contrato siga siendo el mejor mes a mes, no solo el día que firma.</p>
+<div class="reveal"><p class="lead" style="color:#c3d2df">Vatio Pyme nace en Madrid con una idea sencilla: que ninguna empresa pague por su energía más de lo que debe. Revisamos el mercado de electricidad y gas cada día, negociamos con las comercializadoras y acompañamos a cada cliente para que su contrato siga siendo el mejor mes a mes, no solo el día que firma.</p>
 <a class="btn btn-ghost" href="/quienes-somos/">Conócenos</a></div>
 </div></section>
 <section class="s alt"><div class="wrap">
@@ -258,7 +258,7 @@ ef = f'''
 </div></section>
 {CTA}
 '''
-pages.append(page('/eficiencia-energetica/', 'Eficiencia energética para empresas: potencia, reactiva y autoconsumo | Vatio Pyme', 'Optimiza la potencia contratada, elimina recargos por energía reactiva y estudia el autoconsumo solar. Asesoría de eficiencia energética para pymes en Zaragoza y toda España.', ef))
+pages.append(page('/eficiencia-energetica/', 'Eficiencia energética para empresas: potencia, reactiva y autoconsumo | Vatio Pyme', 'Optimiza la potencia contratada, elimina recargos por energía reactiva y estudia el autoconsumo solar. Asesoría de eficiencia energética para pymes en Madrid y toda España.', ef))
 
 
 # ---------------- GAS
@@ -299,7 +299,7 @@ pages.append(page('/gas-empresas/', 'Tarifas de gas para empresas y autónomos a
 qs = f"""
 <section class="page-hero"><div class="wrap"><span class="eyebrow" style="color:#7fe0c9">Quiénes somos</span>
 <h1>Especialistas en luz y gas, en busca continua de la mejor gestión de tu energía</h1>
-<p class="lead">Somos Vatio Pyme, una empresa de Zaragoza dedicada a conseguir el mejor precio de electricidad y gas para empresas, autónomos y hogares, y a que lo sigan teniendo con el tiempo.</p></div></section>
+<p class="lead">Somos Vatio Pyme, una empresa de Madrid dedicada a conseguir el mejor precio de electricidad y gas para empresas, autónomos y hogares, y a que lo sigan teniendo con el tiempo.</p></div></section>
 <section class="s"><div class="wrap grid2">
 <div class="prose reveal"><span class="eyebrow">Nuestra historia</span><h2>Nacimos para que las pymes paguen lo justo</h2>
 <p>La factura de luz y gas es uno de los costes que más pesa en un negocio y, a la vez, uno de los que menos tiempo se le dedica. Tarifas que cambian, condiciones difíciles de comparar, servicios añadidos que nadie pidió… Vatio Pyme nace para ocuparse de todo eso por ti.</p>
@@ -313,34 +313,34 @@ qs = f"""
 <div class="grid3">
 <div class="card reveal"><div class="ic">{ic('shield')}</div><h3>Transparencia</h3><p>Te explicamos cada oferta con sus condiciones reales, incluida la permanencia. Si ya tienes un buen precio, te lo decimos.</p></div>
 <div class="card reveal"><div class="ic">{ic('chart')}</div><h3>Búsqueda continua</h3><p>Seguimos el mercado de luz y gas día a día para que tu contrato siga siendo competitivo.</p></div>
-<div class="card reveal"><div class="ic">{ic('user')}</div><h3>Cercanía</h3><p>Un asesor de Zaragoza que conoce tu caso y te atiende por teléfono, WhatsApp o en persona.</p></div>
+<div class="card reveal"><div class="ic">{ic('user')}</div><h3>Cercanía</h3><p>Un asesor de Madrid que conoce tu caso y te atiende por teléfono, WhatsApp o en persona.</p></div>
 </div></div></section>
 {CTA}
 """
-pages.append(page('/quienes-somos/', 'Quiénes somos | Vatio Pyme, especialistas en luz y gas en Zaragoza', 'Vatio Pyme es una empresa de Zaragoza especialista en conseguir el mejor precio de luz y gas para empresas y autónomos, con una gestión continua de tu energía.', qs))
+pages.append(page('/quienes-somos/', 'Quiénes somos | Vatio Pyme, especialistas en luz y gas en Madrid', 'Vatio Pyme es una empresa de Madrid especialista en conseguir el mejor precio de luz y gas para empresas y autónomos, con una gestión continua de tu energía.', qs))
 
 # ---------------- CONTACTO
 ct = f'''
 <section class="hero"><div class="wrap">
 <div><span class="eyebrow">Contacto</span><h1>Hablemos de tu factura</h1>
-<p class="lead">Déjanos tu teléfono y te llamamos, o sube tu factura de luz o de gas y te enseñamos tu ahorro. Atendemos a empresas, autónomos y hogares de toda España desde Zaragoza.</p>
+<p class="lead">Déjanos tu teléfono y te llamamos, o sube tu factura de luz o de gas y te enseñamos tu ahorro. Atendemos a empresas, autónomos y hogares de toda España desde Madrid.</p>
 <ul class="checks" style="grid-template-columns:1fr"><li><a style="color:#fff;text-decoration:none" href="tel:{TEL}">{TEL_TXT}</a></li><li><a style="color:#fff;text-decoration:none" href="mailto:{EMAIL}">{EMAIL}</a></li><li><a style="color:#fff;text-decoration:none" href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
 {CMP.format(o='contacto')}
 </div></section>
 '''
-pages.append(page('/contacto/', 'Contacto | Vatio Pyme, asesoría energética en Zaragoza', 'Contacta con Vatio Pyme: te llamamos gratis para estudiar tu factura de luz. Teléfono, email y WhatsApp. Zaragoza y toda España.', ct, comparador=True))
+pages.append(page('/contacto/', 'Contacto | Vatio Pyme, asesoría energética en Madrid', 'Contacta con Vatio Pyme: te llamamos gratis para estudiar tu factura de luz. Teléfono, email y WhatsApp. Madrid y toda España.', ct, comparador=True))
 
 # ---------------- LEGALES
 def legal(path, title, h1, body):
     return page(path, f'{title} | Vatio Pyme', f'{title} de la web de Vatio Pyme.', f'<section class="page-hero"><div class="wrap"><h1>{h1}</h1></div></section><section class="s"><div class="wrap prose">{body}</div></section>')
-ID = f'<p><b>Titular:</b> {EMPRESA} · <b>CIF:</b> {CIF} · <b>Domicilio:</b> Zaragoza (España) · <b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a> · <b>Teléfono:</b> {TEL_TXT}</p>'
+ID = f'<p><b>Titular:</b> {EMPRESA} · <b>CIF:</b> {CIF} · <b>Domicilio:</b> Madrid (España) · <b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a> · <b>Teléfono:</b> {TEL_TXT}</p>'
 pages.append(legal('/aviso-legal/', 'Aviso legal', 'Aviso legal', f'''<h2>Identificación</h2>{ID}
 <p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web.</p>
 <h2>Objeto</h2><p>Esta web informa de los servicios de asesoría energética de Vatio Pyme y permite estimar el ahorro en la factura eléctrica. Vatio Pyme no es una comercializadora de energía: actúa como asesor y canal de venta de distintas comercializadoras, que le retribuyen por los contratos gestionados.</p>
 <h2>Carácter orientativo del comparador</h2><p>Los resultados del comparador son estimaciones basadas en los datos de la factura aportada y en los precios vigentes en la fecha de la consulta. La oferta vinculante es la que emite la comercializadora en el contrato.</p>
 <h2>Propiedad intelectual</h2><p>Los contenidos, marcas y diseño de esta web pertenecen a {EMPRESA} o a sus legítimos titulares. Queda prohibida su reproducción sin autorización.</p>
 <h2>Responsabilidad</h2><p>Vatio Pyme no se responsabiliza de los daños derivados del uso de la web ni de los contenidos de sitios enlazados de terceros.</p>
-<h2>Legislación</h2><p>Este aviso se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Zaragoza, salvo que la ley disponga otro fuero.</p>'''))
+<h2>Legislación</h2><p>Este aviso se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Madrid, salvo que la ley disponga otro fuero.</p>'''))
 pages.append(legal('/privacidad/', 'Política de privacidad', 'Política de privacidad', f'''<h2>Responsable del tratamiento</h2>{ID}
 <h2>Qué datos tratamos</h2><p>Los que nos facilitas en los formularios (nombre, teléfono, email, empresa) y, si la subes, la factura eléctrica con los datos que contiene (titular, CUPS, dirección de suministro, potencias, consumos e importes).</p>
 <h2>Para qué</h2><ul><li>Calcular tu ahorro estimado con el comparador. Si no nos dejas tus datos de contacto, no guardamos la factura: solo el cálculo, sin tu nombre, NIF ni dirección y con los 4 últimos caracteres del CUPS.</li><li>Contactarte para presentarte la oferta y, si la aceptas, gestionar la contratación con la comercializadora elegida.</li></ul>
