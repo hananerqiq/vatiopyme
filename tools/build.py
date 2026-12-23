@@ -93,7 +93,7 @@ def page(path, title, desc, body, extra_ld=None, comparador=False, noindex=False
 </div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{WA_ICON}</a>
 <script src="/assets/site.js" defer></script>
-{'<script src="/assets/comparador.js" defer></script>' if comparador else ''}
+{'<script src="/assets/comparador.js?v=2" defer></script>' if comparador else ''}
 </body>
 </html>
 '''

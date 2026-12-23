@@ -75,6 +75,9 @@ function mount(root) {
   function resultado() {
     if (!res.ok) {
       if (res.motivo === 'faltan' || res.motivo === 'sin_productos') return revisar('No hemos podido leer todos los datos de tu factura. Revísalos o complétalos y calculamos al momento.');
+      // El servidor no ha podido confirmar las cifras: no se enseña ninguna.
+      if (res.motivo === 'control') { track('sin_comprobar', { origen });
+        return contacto(null, 'Tu factura necesita que la revise un asesor antes de darte una cifra exacta. Déjanos tu teléfono y te llamamos con tu ahorro, sin compromiso.'); }
       track('sin_ahorro', { origen });
       return contacto(null, `Tu factura ya tiene un buen precio con las tarifas estándar de hoy. Aun así, muchas empresas ahorran ajustando la potencia o con precios a medida: déjanos tu teléfono y un asesor lo revisa a mano, sin compromiso.`);
     }
