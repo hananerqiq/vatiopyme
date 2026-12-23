@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vatiopyme.vercel.app/sitemap.xml
+Sitemap: https://www.vatiopyme.es/sitemap.xml

@@ -3,7 +3,7 @@
 Uso: python3 tools/build.py   (escribe los .html en la raíz del repo)"""
 import json, os, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.environ.get('SITE_URL', 'https://vatiopyme.vercel.app')
+SITE = os.environ.get('SITE_URL', 'https://www.vatiopyme.es')
 API = os.environ.get('VP_API', 'https://vatiopyme-canales.vercel.app/api/web')
 TEL, TEL_TXT = '+34663322127', '663 32 21 27'
 EMAIL = 'vatiopyme@haglobalpartners.com'
